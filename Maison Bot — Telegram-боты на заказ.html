@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Bot — Telegram-боты на заказ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#121212;--ink:#f2f2f2;--mute:#9b9b9b;--gold:#dcdfe4;--gold2:#8d939c;--line:rgba(220,223,228,.16);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;max-width:1160px;margin:0 auto;padding:28px;left:0;right:0}
+.logo{font:500 26px var(--serif);letter-spacing:.04em}
+.logo i{color:var(--gold);font-style:normal}
+nav{display:flex;gap:32px;font-size:14px;color:var(--mute)}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:16px 34px;border:1px solid var(--gold);color:var(--gold);font:500 15px var(--sans);letter-spacing:.03em;position:relative;overflow:hidden;transition:color .4s;cursor:pointer;background:none}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.btn:hover{color:var(--bg)}.btn:hover::before{transform:none}
+.btn.solid{background:var(--gold);color:var(--bg)}.btn.solid::before{background:var(--ink)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),rgba(220,223,228,.1),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(220,223,228,.5) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 70% 45%,#000,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000,transparent 65%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative;z-index:2}
+h1{font:400 clamp(46px,7vw,92px)/.98 var(--serif);margin:0 0 28px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold);background:linear-gradient(100deg,var(--gold2) 20%,#ffffff 40%,var(--gold) 50%,var(--gold2) 80%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 6s linear infinite}
+.lead{max-width:520px;color:var(--mute);font-size:18px;margin:0 0 40px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.stage{perspective:1200px;display:flex;justify-content:center}
+.phone{width:300px;height:560px;border-radius:44px;padding:12px;background:linear-gradient(145deg,#2a2a2c,#0b0b0b);border:1px solid var(--line);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 90px -20px rgba(220,223,228,.2);transform:rotateY(var(--ry,-12deg)) rotateX(var(--rx,4deg));transition:transform .25s ease-out}
+.screen{height:100%;border-radius:34px;background:#0d0d0d;display:flex;flex-direction:column;overflow:hidden}
+.bar{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);display:grid;place-items:center;font:600 17px var(--serif)}
+.bar b{display:block;font:500 14px var(--sans)}.bar small{color:var(--gold);font-size:11px}
+.chat{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:84%;padding:10px 14px;font-size:13.5px;line-height:1.45;border-radius:16px;animation:pop .35s ease-out both}
+.msg.bot{align-self:flex-start;background:#1f1f1f;border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--gold);color:var(--bg);border-bottom-right-radius:4px;font-weight:500}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:#1f1f1f;border-radius:16px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes blink{50%{opacity:.25}}
+section{padding:130px 0;position:relative}
+h2{font:400 clamp(36px,5vw,60px)/1.05 var(--serif);margin:0 0 20px;max-width:720px}
+.sub{color:var(--mute);max-width:560px;margin:0 0 64px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cell{padding:44px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .5s}
+.cell:hover{background:linear-gradient(160deg,rgba(220,223,228,.07),transparent)}
+.cell h3{font:500 30px var(--serif);margin:0 0 12px;color:var(--gold)}
+.cell p{margin:0;color:var(--mute);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.step{border-top:1px solid var(--gold);padding-top:22px;counter-increment:s}
+.step::before{content:counter(s);font:italic 400 44px var(--serif);color:var(--gold)}
+.step h3{font:500 19px var(--sans);margin:6px 0 8px}.step p{margin:0;color:var(--mute);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{padding:44px 34px;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column}
+.plan.top{border-color:var(--gold);background:linear-gradient(170deg,#1b1b1c,#121212);transform:translateY(-14px)}
+.plan h3{font:500 28px var(--serif);margin:0}
+.price{font:400 46px var(--serif);color:var(--gold);margin:14px 0 22px}
+.price small{font:300 14px var(--sans);color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0 0 30px;flex:1;color:var(--mute);font-size:15px}
+.plan li{padding:9px 0;border-bottom:1px solid var(--line)}
+.plan .btn{text-align:center}
+.final{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(220,223,228,.1),transparent 65%)}
+.final h2{margin:0 auto 20px}.final .sub{margin:0 auto 40px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+main,footer{position:relative;z-index:1}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.4;animation:drift 28s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#6b7280;opacity:.2;left:-15vmax;top:-10vmax}
+.aurora i:nth-child(2){background:#d1d5db;right:-20vmax;top:30vh;opacity:.08;animation-duration:36s;animation-delay:-8s}
+.aurora i:nth-child(3){background:#3f4650;left:20vw;bottom:-25vmax;opacity:.3;animation-duration:42s;animation-delay:-15s}
+@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.2)}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+@keyframes sheen{to{background-position:200% center}}
+@media(max-width:900px){nav{display:none}.hero .wrap{grid-template-columns:1fr}.stage{order:-1;margin-top:40px;transform:scale(.85)}.grid,.plans{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.plan.top{transform:none}section{padding:90px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div><canvas id="bg"></canvas>
+<header><a class="logo" href="#top">Maison<i>Bot</i></a><nav><a href="#services">Что делаем</a><a href="#process">Как работаем</a><a href="#plans">Тарифы</a></nav><a class="btn" href="#contact">Заказать</a></header>
+
+<main id="top">
+<div class="hero" id="hero"><div class="glow"></div>
+<div class="wrap">
+<div>
+<h1>Telegram-боты, которые <em>работают</em> за вас</h1>
+<p class="lead">Разрабатываем ботов для продаж, записи клиентов и поддержки. Готовое решение под ваш бизнес — от идеи до запуска.</p>
+<div class="cta"><a class="btn solid" href="#contact">Обсудить проект</a><a class="btn" href="#services">Что мы делаем</a></div>
+</div>
+<div class="stage"><div class="phone" id="phone"><div class="screen">
+<div class="bar"><div class="ava">M</div><div><b>Maison Бот</b><small>бот · онлайн</small></div></div>
+<div class="chat" id="chat"></div>
+</div></div></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<h2 class="rv">Боты под задачи вашего бизнеса</h2>
+<p class="sub rv">Каждый бот проектируется индивидуально: логика, дизайн сообщений и интеграции подстраиваются под вас.</p>
+<div class="grid rv">
+<div class="cell"><h3>Боты для продаж</h3><p>Каталог, корзина, оплата прямо в Telegram. Клиент выбирает и покупает без перехода на сайт.</p></div>
+<div class="cell"><h3>Запись и бронирование</h3><p>Клиенты сами выбирают время и услугу, а вы получаете расписание и автоматические напоминания.</p></div>
+<div class="cell"><h3>Поддержка и FAQ</h3><p>Бот отвечает на частые вопросы круглосуточно и передаёт сложные обращения вам.</p></div>
+<div class="cell"><h3>Рассылки и воронки</h3><p>Прогрев, акции и сегментация аудитории. Всё запускается автоматически по сценарию.</p></div>
+</div></div></section>
+
+<section id="process" style="background:rgba(18,18,18,.55)"><div class="wrap">
+<h2 class="rv">От заявки до запуска</h2>
+<p class="sub rv">Понятный процесс без сюрпризов: вы всегда знаете, на каком этапе проект.</p>
+<div class="steps rv">
+<div class="step"><h3>Обсуждение</h3><p>Разбираем задачу, аудиторию и желаемый результат.</p></div>
+<div class="step"><h3>Прототип</h3><p>Согласовываем сценарии и внешний вид диалогов.</p></div>
+<div class="step"><h3>Разработка</h3><p>Пишем бота, подключаем оплату и нужные сервисы.</p></div>
+<div class="step"><h3>Запуск и поддержка</h3><p>Публикуем бота и остаёмся на связи после релиза.</p></div>
+</div></div></section>
+
+<section id="plans"><div class="wrap">
+<h2 class="rv">Тарифы</h2>
+<p class="sub rv">Выберите готовый формат или опишите задачу — рассчитаем индивидуально.</p>
+<div class="plans rv">
+<div class="plan"><h3>Старт</h3><div class="price">от 15 000 ₽</div><ul><li>Бот-визитка или FAQ</li><li>Главное меню и кнопки</li><li>Приём заявок вам в чат</li><li>Запуск за 3–5 дней</li></ul><a class="btn" href="#contact">Выбрать</a></div>
+<div class="plan top"><h3>Бизнес</h3><div class="price">от 45 000 ₽</div><ul><li>Каталог и приём оплаты</li><li>Админ-панель в Telegram</li><li>Рассылки и аналитика</li><li>Месяц поддержки в подарок</li></ul><a class="btn solid" href="#contact">Выбрать</a></div>
+<div class="plan"><h3>Индивидуально</h3><div class="price">по запросу</div><ul><li>Сложная логика и интеграции</li><li>CRM, базы данных, API</li><li>Mini App внутри Telegram</li><li>Приоритетная разработка</li></ul><a class="btn" href="#contact">Обсудить</a></div>
+</div></div></section>
+
+<section class="final" id="contact"><div class="wrap">
+<h2 class="rv">Расскажите о своей задаче</h2>
+<p class="sub rv">Напишите нам в Telegram — ответим в течение часа и предложим решение.</p>
+<a class="btn solid rv" href="https://t.me/your_username" target="_blank" rel="noopener">Написать в Telegram</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 MaisonBot</span><span>Разработка Telegram-ботов</span></div></footer>
+
+<script>
+(function(){
+var hero=document.getElementById('hero'),phone=document.getElementById('phone'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still){hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);phone.style.setProperty('--ry',(-12+x*14)+'deg');phone.style.setProperty('--rx',(4-y*10)+'deg')})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+var chat=document.getElementById('chat');
+var script=[['bot','Здравствуйте! Я бот салона. Чем помочь?'],['me','Хочу записаться на стрижку'],['bot','Отлично. Выберите день: завтра, пт или сб?'],['me','Пятница'],['bot','Свободно в 12:00 и 16:30. Какое время удобно?'],['me','16:30'],['bot','Готово! Вы записаны на пт, 16:30. Напомню за час.']];
+function add(t,w){var d=document.createElement('div');d.className='msg '+t;d.textContent=w;chat.appendChild(d);while(chat.children.length>6)chat.removeChild(chat.firstChild)}
+function run(i){
+if(i>=script.length){setTimeout(function(){chat.innerHTML='';run(0)},3500);return}
+var s=script[i];
+if(s[0]==='bot'&&!still){var t=document.createElement('div');t.className='typing';t.innerHTML='<span></span><span></span><span></span>';chat.appendChild(t);setTimeout(function(){t.remove();add('bot',s[1]);setTimeout(function(){run(i+1)},1100)},900)}
+else{add(s[0],s[1]);setTimeout(function(){run(i+1)},still?200:1100)}}
+run(0);
+})();
+</script>
+<script>
+(function(){
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,P=[],m={x:-999,y:-999},still=matchMedia('(prefers-reduced-motion:reduce)').matches,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(110,W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25-.08,r:Math.random()*1.6+.4,a:Math.random()*.6+.25,t:Math.random()*6.28})}
+addEventListener('resize',size);
+addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY});
+function frame(){
+x.clearRect(0,0,W,H);
+for(var i=0;i<P.length;i++){var p=P[i];
+if(!still){var dx=p.x-m.x,dy=p.y-m.y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){var f=(150-d)/150*.6;p.vx+=dx/d*f*.05;p.vy+=dy/d*f*.05}
+p.vx*=.99;p.vy*=.99;p.x+=p.vx+.04;p.y+=p.vy;p.t+=.02;
+if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10}
+var tw=still?1:.65+.35*Math.sin(p.t);
+x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='rgba(235,238,242,'+(p.a*tw)+')';x.shadowColor='rgba(220,223,228,.8)';x.shadowBlur=8;x.fill();x.shadowBlur=0;
+for(var j=i+1;j<P.length;j++){var q=P[j],ax=p.x-q.x,ay=p.y-q.y,dd=ax*ax+ay*ay;if(dd<14400){x.strokeStyle='rgba(220,223,228,'+(.16*(1-dd/14400))+')';x.lineWidth=.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+if(!still)requestAnimationFrame(frame)}
+size();frame();
+})();
+</script>
+</body>
+</html>
